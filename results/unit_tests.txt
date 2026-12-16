@@ -1,0 +1,63 @@
+test_ecdh_matches_library (tests.test_ecc.TestAgainstLibrary.test_ecdh_matches_library) ... ok
+test_public_key_derivation (tests.test_ecc.TestAgainstLibrary.test_public_key_derivation) ... ok
+test_invalid_point_rejected (tests.test_ecc.TestEncoding.test_invalid_point_rejected)
+Serangan invalid-curve: titik yang tidak berada pada kurva harus ditolak. ... ok
+test_out_of_range_coordinate_rejected (tests.test_ecc.TestEncoding.test_out_of_range_coordinate_rejected)
+Koordinat >= p ditolak walaupun x mod p berada pada kurva (toy curve). ... ok
+test_roundtrip_uncompressed_and_compressed (tests.test_ecc.TestEncoding.test_roundtrip_uncompressed_and_compressed) ... ok
+test_associative (tests.test_ecc.TestGroupLaws.test_associative) ... ok
+test_commutative (tests.test_ecc.TestGroupLaws.test_commutative) ... ok
+test_distributive (tests.test_ecc.TestGroupLaws.test_distributive) ... ok
+test_ladder_equals_double_and_add (tests.test_ecc.TestGroupLaws.test_ladder_equals_double_and_add) ... ok
+test_on_curve (tests.test_ecc.TestGroupLaws.test_on_curve) ... ok
+test_order_n (tests.test_ecc.TestGroupLaws.test_order_n) ... ok
+test_inverse_and_identity (tests.test_ecc.TestToyCurveFromSlides.test_inverse_and_identity) ... ok
+test_off_curve_rejected (tests.test_ecc.TestToyCurveFromSlides.test_off_curve_rejected) ... ok
+test_order_of_generator (tests.test_ecc.TestToyCurveFromSlides.test_order_of_generator) ... ok
+test_point_addition_slide (tests.test_ecc.TestToyCurveFromSlides.test_point_addition_slide) ... ok
+test_point_count (tests.test_ecc.TestToyCurveFromSlides.test_point_count) ... ok
+test_point_doubling_slide (tests.test_ecc.TestToyCurveFromSlides.test_point_doubling_slide) ... ok
+test_deterministic_and_distinct_nonces (tests.test_ecdsa_ecdh.TestECDSA.test_deterministic_and_distinct_nonces) ... ok
+test_library_rejects_tampered (tests.test_ecdsa_ecdh.TestECDSA.test_library_rejects_tampered) ... ok
+test_library_signature_verified_by_us (tests.test_ecdsa_ecdh.TestECDSA.test_library_signature_verified_by_us) ... ok
+test_modified_message_rejected (tests.test_ecdsa_ecdh.TestECDSA.test_modified_message_rejected) ... ok
+test_our_signature_verified_by_library (tests.test_ecdsa_ecdh.TestECDSA.test_our_signature_verified_by_library) ... ok
+test_out_of_range_rejected (tests.test_ecdsa_ecdh.TestECDSA.test_out_of_range_rejected) ... ok
+test_sign_verify (tests.test_ecdsa_ecdh.TestECDSA.test_sign_verify) ... ok
+test_wrong_key_rejected (tests.test_ecdsa_ecdh.TestECDSA.test_wrong_key_rejected) ... ok
+test_matches_library (tests.test_ecdsa_ecdh.TestHKDF.test_matches_library) ... ok
+test_rfc5869_case1 (tests.test_ecdsa_ecdh.TestHKDF.test_rfc5869_case1) ... ok
+test_nonce (tests.test_ecdsa_ecdh.TestRFC6979Vector.test_nonce) ... ok
+test_public_key (tests.test_ecdsa_ecdh.TestRFC6979Vector.test_public_key) ... ok
+test_signature (tests.test_ecdsa_ecdh.TestRFC6979Vector.test_signature) ... ok
+test_save_load_plain_and_protected (tests.test_protocol.TestKeyFiles.test_save_load_plain_and_protected) ... ok
+test_ciphertext_hides_plaintext (tests.test_protocol.TestProtocol.test_ciphertext_hides_plaintext) ... ok
+test_empty_and_large_files (tests.test_protocol.TestProtocol.test_empty_and_large_files) ... ok
+test_ephemeral_key_is_fresh (tests.test_protocol.TestProtocol.test_ephemeral_key_is_fresh) ... ok
+test_ephemeral_key_substitution (tests.test_protocol.TestProtocol.test_ephemeral_key_substitution)
+MITM mengganti kunci efemeral dengan miliknya, tanda tangan gagal. ... ok
+test_garbage_package (tests.test_protocol.TestProtocol.test_garbage_package) ... ok
+test_impersonation_header_swap (tests.test_protocol.TestProtocol.test_impersonation_header_swap)
+Mallory menulis sender_pub = Alice tapi menandatangani dengan kuncinya sendiri. ... ok
+test_impersonation_with_own_key (tests.test_protocol.TestProtocol.test_impersonation_with_own_key) ... ok
+test_invalid_curve_point (tests.test_protocol.TestProtocol.test_invalid_curve_point) ... ok
+test_mallory_resigns_modified_package (tests.test_protocol.TestProtocol.test_mallory_resigns_modified_package)
+Mallory memodifikasi lalu menandatangani ulang dengan kuncinya, ditolak (bukan kunci Alice). ... ok
+test_replay_old_package (tests.test_protocol.TestProtocol.test_replay_old_package) ... ok
+test_roundtrip (tests.test_protocol.TestProtocol.test_roundtrip) ... ok
+test_tampered_ciphertext (tests.test_protocol.TestProtocol.test_tampered_ciphertext) ... ok
+test_tampered_filename (tests.test_protocol.TestProtocol.test_tampered_filename) ... ok
+test_tampered_signature (tests.test_protocol.TestProtocol.test_tampered_signature) ... ok
+test_wrong_recipient (tests.test_protocol.TestProtocol.test_wrong_recipient) ... ok
+test_all_attacks_defended (tests.test_webapp.TestWebApp.test_all_attacks_defended) ... ok
+test_index_and_users (tests.test_webapp.TestWebApp.test_index_and_users) ... ok
+test_invalid_username_rejected (tests.test_webapp.TestWebApp.test_invalid_username_rejected) ... ok
+test_send_receive_roundtrip (tests.test_webapp.TestWebApp.test_send_receive_roundtrip) ... ok
+test_tampered_package_rejected_with_steps (tests.test_webapp.TestWebApp.test_tampered_package_rejected_with_steps) ... ok
+test_toy_calculator_matches_slides (tests.test_webapp.TestWebApp.test_toy_calculator_matches_slides) ... ok
+test_wrong_receiver (tests.test_webapp.TestWebApp.test_wrong_receiver) ... ok
+
+----------------------------------------------------------------------
+Ran 53 tests in 2.431s
+
+OK

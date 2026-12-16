@@ -1,0 +1,27 @@
+Menjalankan benchmark operasi kriptografi ...
+Menjalankan benchmark file ...
+
+Skema                                   keygen      ecdh      sign    verify  (ms)
+ECC P-256 (implementasi sendiri)         8.917     9.126     9.068    18.239
+ECC P-256 (library OpenSSL)              0.016     0.058     0.026     0.076
+RSA-3072 (library OpenSSL)             189.319     1.859     1.911     0.065
+
+Ukuran (byte): {
+  "ECC P-256": {
+    "public_key_bytes": 65,
+    "public_key_compressed_bytes": 33,
+    "private_key_bytes": 32,
+    "signature_bytes": 64
+  },
+  "RSA-3072": {
+    "public_key_bytes": 422,
+    "private_key_bytes": 1793,
+    "signature_bytes": 384
+  }
+}
+
+File      kirim (ms)  terima (ms)  paket (byte)  overhead
+1 KB            36.3         33.7          2266    121.3%
+100 KB          36.0         34.6        137434     34.2%
+1 MB            41.4         37.8       1399002     33.4%
+10 MB           97.5         74.0      13981914     33.3%

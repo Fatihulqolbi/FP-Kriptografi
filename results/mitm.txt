@@ -1,0 +1,18 @@
+======================================================================
+ SIMULASI SERANGAN: MAN-IN-THE-MIDDLE PADA ECDH
+======================================================================
+
+--- Skenario A: ECDH tanpa autentikasi ---
+    Kunci Alice   = 5ca6779b29134f3ed82af1b66d1c2ec3...  == kunci Mallory-1? True
+    Kunci Bob     = 6dde5692c34b02a49f81c08050b9b778...  == kunci Mallory-2? True
+    Mallory mendekripsi file Alice: 'PIN brankas: 482913'
+    Bob menerima (sudah diubah Mallory): 'PIN brankas: 000000'. Bob tidak menyadarinya.
+
+--- Skenario B: SecureShare (ECDH + ECDSA + kunci pinned) ---
+    B1 Mallory mencoba mendekripsi paket yang dicegat  : GAGAL (aman)
+    B2 Mallory mengganti isi & kunci efemeral          : DITOLAK (Tanda tangan ECDSA TIDAK VALID: paket dipalsukan atau diubah)
+    B3 Mallory menyambung tanda tangan asli ke data lain: DITOLAK (Tanda tangan ECDSA TIDAK VALID: paket dipalsukan atau diubah)
+    B4 Fingerprint Alice asli : 3F40:4D22:F4F1:ADE4:E039:43D5:C72F:9EEE
+       Fingerprint palsu      : 66BF:5F60:8FC4:18F2:BC94:BBDC:8456:A61C
+       Bob mencocokkan fingerprint lewat jalur lain (tatap muka / telepon) dan menolak kunci palsu
+======================================================================

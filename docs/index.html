@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SecureShare: Transfer File Aman dengan ECC | Kelompok 1</title>
+  <meta name="description" content="SecureShare: transfer file aman berbasis Elliptic Curve Cryptography (ECDH + ECDSA, NIST P-256). Final Project Kriptografi Kelompok 1.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23c4f82a'/%3E%3Cpath d='M16 6l8 3v6c0 5-3.4 9-8 11-4.6-2-8-6-8-11V9z' fill='%230b0f05'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="assets/style.css">
+  <link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<div class="bg-glow" aria-hidden="true"></div>
+
+<header class="topbar">
+  <div class="wrap bar">
+    <a class="brand" href="#top">
+      <span class="logo"><svg viewBox="0 0 24 24"><path d="M12 2.5l7.5 2.8v5.6c0 4.8-3.2 8.6-7.5 10.6-4.3-2-7.5-5.8-7.5-10.6V5.3z" fill="currentColor"/><path d="M9 12l2 2 4-4" stroke="#c4f82a" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      SecureShare
+    </a>
+    <nav class="pillnav">
+      <a href="#alur">Cara Kerja</a>
+      <a href="#tampilan">Tampilan</a>
+      <a href="#kurva">Kurva</a>
+      <a href="#keamanan">Keamanan</a>
+      <a href="#pengujian">Pengujian</a>
+      <a href="#jalankan">Jalankan</a>
+    </nav>
+    <a class="cta" href="https://github.com/Fatihulqolbi/FP-Kriptografi">Source Code</a>
+  </div>
+</header>
+
+<main class="wrap" id="top">
+
+  <!-- Hero -->
+  <div class="hero">
+    <div class="hero-left">
+      <span class="badge"><i></i>Final Project Kriptografi, Kelompok 1</span>
+      <h1>Amankan Setiap<br><span class="lime">File</span> Digital Anda</h1>
+      <p class="lead">SecureShare mengenkripsi dan menandatangani file dengan <b>Elliptic Curve Cryptography</b>.
+        Hanya penerima yang dapat membukanya, setiap perubahan terdeteksi, dan identitas pengirim terverifikasi.</p>
+      <div class="row">
+        <a class="cta" href="https://github.com/Fatihulqolbi/FP-Kriptografi">Lihat Source Code</a>
+        <a class="ghost" href="#jalankan">Cara Menjalankan</a>
+      </div>
+    </div>
+
+    <div class="hero-art" aria-hidden="true">
+      <svg viewBox="0 0 360 360" class="shield">
+        <defs>
+          <linearGradient id="sg" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#d8ff5c"/><stop offset=".55" stop-color="#6fcf1f"/><stop offset="1" stop-color="#1f5a0c"/>
+          </linearGradient>
+          <linearGradient id="sg2" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#26301f"/><stop offset="1" stop-color="#0c100a"/>
+          </linearGradient>
+          <linearGradient id="lk" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#b9c2b3"/><stop offset="1" stop-color="#5d6658"/>
+          </linearGradient>
+          <filter id="gl"><feGaussianBlur stdDeviation="14"/></filter>
+        </defs>
+        <ellipse cx="180" cy="318" rx="120" ry="18" fill="#c4f82a" opacity=".25" filter="url(#gl)"/>
+        <path d="M180 30l118 44v86c0 78-52 138-118 168C114 298 62 238 62 160V74z" fill="url(#sg)" filter="url(#gl)" opacity=".55"/>
+        <path d="M180 30l118 44v86c0 78-52 138-118 168C114 298 62 238 62 160V74z" fill="url(#sg)"/>
+        <path d="M180 56l94 35v70c0 63-41 111-94 136-53-25-94-73-94-136V91z" fill="url(#sg2)"/>
+        <path d="M146 168v-22a34 34 0 0 1 68 0v22" stroke="url(#lk)" stroke-width="14" fill="none" stroke-linecap="round"/>
+        <rect x="128" y="164" width="104" height="84" rx="16" fill="url(#lk)"/>
+        <circle cx="180" cy="200" r="11" fill="#20271c"/>
+        <rect x="175" y="204" width="10" height="24" rx="5" fill="#20271c"/>
+      </svg>
+      <a class="spin-badge" href="#kurva" title="Coba kalkulator kurva">
+        <svg viewBox="0 0 120 120">
+          <defs><path id="circ" d="M60 60m-44 0a44 44 0 1 1 88 0a44 44 0 1 1-88 0"/></defs>
+          <text><textPath href="#circ">ELLIPTIC CURVE  P-256  ECDH  ECDSA  </textPath></text>
+        </svg>
+        <span><svg viewBox="0 0 24 24" width="18" height="18"><path d="M12 2.5l7.5 2.8v5.6c0 4.8-3.2 8.6-7.5 10.6-4.3-2-7.5-5.8-7.5-10.6V5.3z" fill="currentColor"/></svg></span>
+      </a>
+    </div>
+
+    <div class="hero-right">
+      <div class="glass stat">
+        <div class="big">128-bit</div>
+        <div class="muted">tingkat keamanan, setara RSA-3072 dengan kunci publik 6× lebih kecil</div>
+        <a class="chip" href="#alur">Pertukaran Kunci ECDH</a>
+        <a class="chip on" href="#alur">Tanda Tangan ECDSA</a>
+        <a class="chip" href="#alur">Enkripsi AES-256-GCM</a>
+      </div>
+      <p class="muted small hero-note">Aritmetika kurva eliptik, ECDH, ECDSA (RFC 6979), dan HKDF diimplementasikan sendiri dalam Python, lalu diverifikasi terhadap OpenSSL.</p>
+    </div>
+  </div>
+
+  <!-- Tentang -->
+  <div class="about">
+    <div class="about-art glass">
+      <svg id="curve-art" viewBox="0 0 400 300"></svg>
+    </div>
+    <div>
+      <span class="badge"><i></i>Latar Belakang</span>
+      <p class="about-text">File yang dikirim lewat internet bisa <span class="lime">disadap</span>, <span class="lime">diubah</span>, atau dikirim oleh orang yang <span class="lime">menyamar</span>.
+        <span class="fade">SecureShare menjawab ketiganya: kerahasiaan dengan ECDH dan AES, serta integritas dan keaslian dengan tanda tangan ECDSA.
+        Keamanannya bertumpu pada ECDLP: menghitung Q = dG mudah, tetapi mencari d dari Q membutuhkan sekitar 2<sup>128</sup> operasi.</span></p>
+      <a class="cta" href="#kurva">Coba Operasi Kurva</a>
+    </div>
+  </div>
+
+  <!-- Alur -->
+  <section class="sec" id="alur">
+    <div class="section-head">
+      <span class="badge"><i></i>Skema ECC</span>
+      <h2 class="title">Cara Kerja <span class="lime">SecureShare</span></h2>
+    </div>
+    <p class="lead2">Alice ingin mengirim file ke Bob. Eve hanya bisa menyadap, sedangkan Mallory bisa mengubah atau memalsukan paket.
+      Setiap pengguna memiliki kunci privat <b>d</b> (angka acak 256 bit) dan kunci publik <b>Q = dG</b> pada kurva NIST P-256.
+      Pengiriman satu file melalui lima langkah berikut.</p>
+
+    <div class="flow">
+      <div class="fstep">
+        <div class="num">1</div>
+        <h3>Kunci efemeral</h3>
+        <p class="f">e acak, E = eG</p>
+        <p>Kunci sekali pakai untuk setiap file, sehingga satu paket bocor tidak membuka paket lain.</p>
+        <code>protocol.py</code>
+      </div>
+      <div class="fstep">
+        <div class="num">2</div>
+        <h3>ECDH</h3>
+        <p class="f">Z = e × Q_B = d_B × E</p>
+        <p>Alice dan Bob mendapat titik rahasia yang sama tanpa pernah mengirimkannya.</p>
+        <code>ecdh.py</code>
+      </div>
+      <div class="fstep">
+        <div class="num">3</div>
+        <h3>HKDF-SHA256</h3>
+        <p class="f">K = HKDF(x(Z), salt, info)</p>
+        <p>Koordinat x dari Z diolah menjadi kunci AES 256 bit yang terikat ke E dan Q_B.</p>
+        <code>ecdh.py</code>
+      </div>
+      <div class="fstep">
+        <div class="num">4</div>
+        <h3>AES-256-GCM</h3>
+        <p class="f">C = AES-GCM(K, file, AAD = header)</p>
+        <p>Isi file dienkripsi. Tag 16 byte melindungi ciphertext dan header dari perubahan.</p>
+        <code>protocol.py</code>
+      </div>
+      <div class="fstep">
+        <div class="num">5</div>
+        <h3>ECDSA</h3>
+        <p class="f">(r, s) = Sign(d_A, header ‖ C)</p>
+        <p>Alice menandatangani paket. Nonce k dibuat deterministik dengan RFC 6979.</p>
+        <code>ecdsa.py</code>
+      </div>
+    </div>
+
+    <div class="split">
+      <div class="card">
+        <h3>Pemeriksaan di sisi Bob</h3>
+        <p class="muted small">Diperiksa berurutan. Begitu satu pemeriksaan gagal, paket langsung ditolak. Tanda tangan diverifikasi sebelum dekripsi.</p>
+        <ul class="checklist">
+          <li class="ok"><span class="st cek">1</span>Format paket dan kurva benar</li>
+          <li class="ok"><span class="st cek">2</span>Kunci pengirim sama dengan kunci Alice yang dipercaya</li>
+          <li class="ok"><span class="st cek">3</span>Paket memang ditujukan ke kunci publik Bob</li>
+          <li class="ok"><span class="st cek">4</span>Tanda tangan ECDSA sah</li>
+          <li class="ok"><span class="st cek">5</span>Umur paket dalam batas (opsional, anti-replay)</li>
+          <li class="ok"><span class="st cek">6</span>Titik E valid dan berada di kurva P-256</li>
+          <li class="ok"><span class="st cek">7</span>ECDH dan HKDF menghasilkan kunci K yang sama</li>
+          <li class="ok"><span class="st cek">8</span>Dekripsi AES-GCM dan tag autentikasi cocok</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Isi paket .ss</h3>
+        <p class="muted small">Inilah yang terlihat oleh penyadap. Kunci privat, nilai e, titik Z, dan kunci K tidak pernah dikirim.</p>
+<pre class="code">{
+  "header": {
+    "format": "SecureShare-v1",
+    "curve": "P-256",
+    "filename": "pesan.txt",
+    "timestamp": 1797421013,
+    "sender_pub": "04 7477 ... (Q_A)",
+    "recipient_pub": "04 30b2 ... (Q_B)",
+    "ephemeral_pub": "04 fe4e ... (E)",
+    "salt": "e0d498c7 ...",
+    "nonce": "5835e2af ...",
+    "cipher": "AES-256-GCM",
+    "kdf": "HKDF-SHA256",
+    "signature_alg": "ECDSA-SHA256"
+  },
+  "ciphertext": "+8CHn0vBFhDSeJoRTiM3Fy ...",
+  "signature": "r (32 byte) ‖ s (32 byte)"
+}</pre>
+      </div>
+    </div>
+  </section>
+
+  <!-- Tampilan -->
+  <section class="sec" id="tampilan">
+    <div class="section-head">
+      <span class="badge"><i></i>Desain Sistem</span>
+      <h2 class="title">Tampilan <span class="lime">Aplikasi</span></h2>
+    </div>
+    <p class="lead2">Aplikasi berjalan sebagai website lokal (Flask). Website hanya lapisan tampilan: seluruh kriptografi memanggil modul Python <code>secureshare/</code> yang sama dengan versi CLI. Klik gambar untuk memperbesar.</p>
+    <div class="gallery">
+      <figure class="wide"><a href="assets/img/01_beranda.png" target="_blank"><img src="assets/img/01_beranda.png" alt="Halaman beranda" loading="lazy"></a>
+        <figcaption><b>Beranda.</b> Ringkasan fitur dan cara kerja.</figcaption></figure>
+      <figure><a href="assets/img/02_kunci.png" target="_blank"><img src="assets/img/02_kunci.png" alt="Tab Kunci" loading="lazy"></a>
+        <figcaption><b>Kunci.</b> Membuat pasangan kunci d dan Q = dG beserta fingerprint.</figcaption></figure>
+      <figure><a href="assets/img/03_kirim.png" target="_blank"><img src="assets/img/03_kirim.png" alt="Tab Kirim" loading="lazy"></a>
+        <figcaption><b>Kirim.</b> Lima langkah kriptografi dan paket yang dihasilkan.</figcaption></figure>
+      <figure><a href="assets/img/04_terima_lolos.png" target="_blank"><img src="assets/img/04_terima_lolos.png" alt="Tab Terima, paket lolos" loading="lazy"></a>
+        <figcaption><b>Terima.</b> Semua pemeriksaan lolos dan file berhasil dibuka.</figcaption></figure>
+      <figure><a href="assets/img/05_terima_ditolak.png" target="_blank"><img src="assets/img/05_terima_ditolak.png" alt="Tab Terima, paket ditolak" loading="lazy"></a>
+        <figcaption><b>Paket diubah.</b> Nama file diganti menjadi .exe, ditolak di verifikasi ECDSA.</figcaption></figure>
+      <figure><a href="assets/img/06_serangan_nonce_reuse.png" target="_blank"><img src="assets/img/06_serangan_nonce_reuse.png" alt="Simulasi nonce reuse" loading="lazy"></a>
+        <figcaption><b>Nonce reuse.</b> Kunci privat terbongkar jika nonce ECDSA dipakai dua kali.</figcaption></figure>
+      <figure><a href="assets/img/07_serangan_mitm.png" target="_blank"><img src="assets/img/07_serangan_mitm.png" alt="Simulasi man-in-the-middle" loading="lazy"></a>
+        <figcaption><b>Man-in-the-Middle.</b> Berhasil pada ECDH polos, gagal pada SecureShare.</figcaption></figure>
+    </div>
+  </section>
+
+  <!-- Kurva interaktif -->
+  <section class="sec" id="kurva">
+    <div class="section-head">
+      <span class="badge"><i></i>Coba langsung di halaman ini</span>
+      <h2 class="title">Kalkulator <span class="lime">Kurva Eliptik</span></h2>
+    </div>
+    <div class="grid2">
+      <div class="card">
+        <h3>y² = x³ + x + 6 (mod 11)</h3>
+        <p class="muted">Klik titik untuk memilih <b class="cP">P</b>, klik titik lain untuk <b class="cQ">Q</b>. Hasil ditandai <b class="cR">R</b>.</p>
+        <svg id="toy-svg" viewBox="0 0 430 390"></svg>
+        <p class="muted small" id="toy-info"></p>
+      </div>
+      <div class="card">
+        <h3>Operasi titik</h3>
+        <p>P = <b id="toy-P" class="cP">-</b> &nbsp; Q = <b id="toy-Q" class="cQ">-</b></p>
+        <div class="row">
+          <button id="toy-add" class="primary">P + Q</button>
+          <button id="toy-dbl" class="primary">2P</button>
+          <input type="number" id="toy-k" value="5" min="1" max="1000" class="num" aria-label="k">
+          <button id="toy-mul" class="primary">kP</button>
+          <button id="toy-reset" class="ghost">Reset</button>
+        </div>
+        <div id="toy-out" class="steps"></div>
+        <p class="muted small">Rumus yang sama dipakai di <code>secureshare/ecc.py</code> untuk kurva P-256, hanya dengan bilangan 256 bit.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Keamanan -->
+  <section class="sec" id="keamanan">
+    <div class="section-head">
+      <span class="badge"><i></i>Analisis Keamanan</span>
+      <h2 class="title">Delapan Serangan, <span class="lime">Semua Ditangkal</span></h2>
+    </div>
+    <p class="lead2">Setiap serangan disimulasikan terhadap kode yang benar-benar dipakai aplikasi (fungsi <code>encrypt_file</code> dan <code>decrypt_file</code> yang sama).</p>
+    <div class="card table-wrap">
+      <table class="tbl">
+        <thead><tr><th>Serangan</th><th>Skenario</th><th>Pertahanan SecureShare</th><th>Hasil</th></tr></thead>
+        <tbody>
+          <tr><td><b>Penyadapan</b></td><td>Eve mencoba membuka paket dengan kuncinya sendiri</td><td>Hanya pemilik d_B yang bisa menghitung Z = d_B × E</td><td class="ok">Gagal dibaca</td></tr>
+          <tr><td><b>Ubah 1 bit</b></td><td>Mallory membalik satu bit ciphertext</td><td>ECDSA atas header ‖ ciphertext, ditambah tag AES-GCM</td><td class="ok">Ditolak</td></tr>
+          <tr><td><b>Ubah header</b></td><td>Nama file diganti menjadi .exe</td><td>Header ikut ditandatangani dan menjadi AAD</td><td class="ok">Ditolak</td></tr>
+          <tr><td><b>Menyamar</b></td><td>Mallory mengaku sebagai Alice</td><td>Tanpa d_A tidak bisa membuat (r, s) yang sah</td><td class="ok">Ditolak</td></tr>
+          <tr><td><b>Man-in-the-Middle</b></td><td>Kunci ditukar di tengah jalan</td><td>Kunci publik dipercaya (fingerprint) dan ECDSA</td><td class="ok">Ditolak</td></tr>
+          <tr><td><b>Nonce reuse</b></td><td>Dua tanda tangan dengan nonce k yang sama membocorkan d</td><td>Nonce deterministik RFC 6979</td><td class="ok">Tidak bisa diterapkan</td></tr>
+          <tr><td><b>Invalid-curve</b></td><td>E diganti titik di luar kurva</td><td>Validasi format, rentang, dan persamaan kurva</td><td class="ok">Ditolak</td></tr>
+          <tr><td><b>Replay</b></td><td>Paket lama dikirim ulang</td><td>Timestamp ditandatangani dan batas umur paket</td><td class="ok">Ditolak</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="card">
+      <h3>Brute force ECDLP (baby-step giant-step)</h3>
+      <p class="muted">Pada kurva kecil 36 bit, kunci privat ditemukan dalam sekitar 1,2 detik. Waktunya tumbuh sebanding dengan 2<sup>bit/2</sup>,
+        sehingga untuk P-256 diperkirakan butuh sekitar <b class="lime">4,7 × 10<sup>25</sup> tahun</b>, jauh melebihi umur alam semesta (1,38 × 10<sup>10</sup> tahun).</p>
+    </div>
+  </section>
+
+  <!-- Pengujian -->
+  <section class="sec" id="pengujian">
+    <div class="section-head">
+      <span class="badge"><i></i>Hasil Pengujian</span>
+      <h2 class="title">Teruji dan <span class="lime">Terukur</span></h2>
+    </div>
+    <div class="stats4">
+      <div class="glass"><div class="big">53 / 53</div><div class="muted">unit test lolos, termasuk vektor uji RFC 6979 dan RFC 5869 serta uji silang dengan OpenSSL</div></div>
+      <div class="glass"><div class="big">8 / 8</div><div class="muted">simulasi serangan berhasil ditangkal</div></div>
+      <div class="glass"><div class="big">65 B</div><div class="muted">kunci publik ECC P-256, dibanding 422 byte pada RSA-3072</div></div>
+      <div class="glass"><div class="big">64 B</div><div class="muted">tanda tangan ECDSA, dibanding 384 byte pada RSA-3072</div></div>
+    </div>
+    <div class="card table-wrap">
+      <h3>Waktu operasi (median, milidetik)</h3>
+      <table class="tbl">
+        <thead><tr><th>Skema</th><th class="num">Keygen</th><th class="num">ECDH</th><th class="num">Sign</th><th class="num">Verify</th></tr></thead>
+        <tbody>
+          <tr><td>ECC P-256 (implementasi sendiri, Python)</td><td class="num">8,92</td><td class="num">9,13</td><td class="num">9,07</td><td class="num">18,24</td></tr>
+          <tr><td>ECC P-256 (OpenSSL)</td><td class="num">0,016</td><td class="num">0,058</td><td class="num">0,026</td><td class="num">0,076</td></tr>
+          <tr><td>RSA-3072 (OpenSSL)</td><td class="num">189,3</td><td class="num">1,86</td><td class="num">1,91</td><td class="num">0,065</td></tr>
+        </tbody>
+      </table>
+      <p class="muted small">Implementasi sendiri lebih lambat karena ditulis dalam Python murni untuk pembelajaran. Pembuatan kunci ECC tetap jauh lebih cepat dari RSA-3072.</p>
+    </div>
+    <div class="charts">
+      <a href="assets/img/benchmark_ops.png" target="_blank"><img src="assets/img/benchmark_ops.png" alt="Grafik waktu operasi" loading="lazy"></a>
+      <a href="assets/img/benchmark_files.png" target="_blank"><img src="assets/img/benchmark_files.png" alt="Grafik waktu per ukuran file" loading="lazy"></a>
+    </div>
+  </section>
+
+  <!-- Jalankan -->
+  <section class="sec" id="jalankan">
+    <div class="section-head">
+      <span class="badge"><i></i>Python 3.10 atau lebih baru</span>
+      <h2 class="title">Jalankan di <span class="lime">Komputer Sendiri</span></h2>
+    </div>
+    <div class="grid2">
+      <div class="card">
+        <h3>Versi website</h3>
+<pre class="code">git clone https://github.com/Fatihulqolbi/FP-Kriptografi.git
+cd FP-Kriptografi
+pip install -r requirements.txt
+python webapp/app.py</pre>
+        <p class="muted small">Buka http://127.0.0.1:5000. Pengguna contoh alice, bob, dan mallory dibuat otomatis.</p>
+      </div>
+      <div class="card">
+        <h3>Pengujian dan CLI</h3>
+<pre class="code">python -m unittest discover -s tests -t . -v
+python run_all.py
+python -m secureshare demo
+python -m secureshare toy</pre>
+        <p class="muted small"><code>run_all.py</code> menjalankan unit test, simulasi serangan, dan benchmark, lalu menyimpan hasilnya ke folder <code>results/</code>.</p>
+      </div>
+    </div>
+    <div class="links3">
+      <a class="glass" href="https://github.com/Fatihulqolbi/FP-Kriptografi">
+        <h3>Source code</h3><p>Seluruh kode Python, website, unit test, dan simulasi serangan.</p><span>Buka repositori</span></a>
+      <a class="glass" href="https://github.com/Fatihulqolbi/FP-Kriptografi/blob/main/laporan/LAPORAN_FP_ECC_SecureShare.pdf">
+        <h3>Laporan</h3><p>Latar belakang, skema ECC, desain sistem, analisis keamanan, dan hasil pengujian.</p><span>Buka PDF</span></a>
+      <a class="glass" href="https://github.com/Fatihulqolbi/FP-Kriptografi/tree/main/results">
+        <h3>Hasil pengujian</h3><p>Log unit test, keluaran simulasi serangan, dan data benchmark.</p><span>Buka folder results</span></a>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="wrap fgrid">
+    <div>
+      <a class="brand" href="#top"><span class="logo"><svg viewBox="0 0 24 24"><path d="M12 2.5l7.5 2.8v5.6c0 4.8-3.2 8.6-7.5 10.6-4.3-2-7.5-5.8-7.5-10.6V5.3z" fill="currentColor"/></svg></span>SecureShare</a>
+      <p class="muted small">Final Project Kriptografi 2026. Transfer file aman berbasis Elliptic Curve Cryptography pada kurva NIST P-256.</p>
+    </div>
+    <div>
+      <h4>Halaman</h4>
+      <a href="#alur">Cara Kerja</a><a href="#tampilan">Tampilan</a><a href="#kurva">Kalkulator Kurva</a><a href="#keamanan">Analisis Keamanan</a><a href="#pengujian">Pengujian</a>
+    </div>
+    <div>
+      <h4>Teknologi</h4>
+      <span>NIST P-256 (secp256r1)</span><span>ECDH + HKDF-SHA256</span><span>ECDSA + RFC 6979</span><span>AES-256-GCM</span>
+    </div>
+    <div>
+      <h4>Kelompok 1</h4>
+      <span>Muhammad Fatihul Qolbi Ash Shiddiqi<br><small>5027241023</small></span>
+      <span>Zein Muhammad Hasan<br><small>5027241035</small></span>
+      <span>Raya Ahmad Syarif<br><small>5027241041</small></span>
+    </div>
+  </div>
+  <div class="wrap fbottom muted small">© 2026 SecureShare, Kelompok 1, Final Project Kriptografi</div>
+</footer>
+
+<div id="toast"></div>
+<script src="assets/site.js"></script>
+</body>
+</html>

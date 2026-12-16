@@ -1,0 +1,27 @@
+======================================================================
+ SIMULASI SERANGAN: ECDSA NONCE REUSE
+======================================================================
+Kunci privat korban (rahasia) d = 0x2205c0c3337f31aabbee10ff96febbc9e488b0323f0fa3ed6c016789dfa1ea3d
+
+[1] Penyerang mengumpulkan dua tanda tangan publik:
+    m1 = 'Saya menyetujui transfer Rp 100.000 ke Bob'
+       r = 0x3ffe9342ac946ef004359db0c09667b71c6b4dce0adebacf6b9baf82f8927426
+       s = 0x73e6e7f36f380cce02abef645417c8de7bad64c4993316704b5dae4dfb7bb2b3
+    m2 = 'Laporan mingguan tim keamanan'
+       r = 0x3ffe9342ac946ef004359db0c09667b71c6b4dce0adebacf6b9baf82f8927426
+       s = 0x8633693849cd84b384ba31acbc00d219bc9d7b8df2dbefa1eec79b95f548c0f6
+    r1 == r2 ?  True, nonce dipakai ulang terdeteksi
+
+[2] Pemulihan:
+    k = (e1 - e2)/(s1 - s2) mod n = 0xf7a4f08d7a89bfaf3898bddbac062fa6518704fe74179e9af468ac0563b04ea9
+    d = (s1*k - e1)/r       mod n = 0x2205c0c3337f31aabbee10ff96febbc9e488b0323f0fa3ed6c016789dfa1ea3d
+    Kunci privat berhasil dipulihkan? YA
+
+[3] Penyerang memalsukan tanda tangan untuk: 'Saya menyetujui transfer Rp 1.000.000.000 ke Mallory'
+    Verifikasi dengan kunci publik korban: VALID (pemalsuan berhasil)
+
+[4] Dengan nonce deterministik RFC 6979 (dipakai SecureShare):
+    r(m1) = 0xc226138c9b623f9ef616e750d8bcd772...
+    r(m2) = 0x1924360000290430522172c00e5de84c...
+    Serangan gagal: r berbeda: nonce tidak dipakai ulang
+======================================================================

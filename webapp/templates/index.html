@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SecureShare: Transfer File Aman dengan ECC</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23c4f82a'/%3E%3Cpath d='M16 6l8 3v6c0 5-3.4 9-8 11-4.6-2-8-6-8-11V9z' fill='%230b0f05'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<div class="bg-glow" aria-hidden="true"></div>
+
+<header class="topbar">
+  <div class="wrap bar">
+    <a class="brand" href="#home" data-go="home">
+      <span class="logo"><svg viewBox="0 0 24 24"><path d="M12 2.5l7.5 2.8v5.6c0 4.8-3.2 8.6-7.5 10.6-4.3-2-7.5-5.8-7.5-10.6V5.3z" fill="currentColor"/><path d="M9 12l2 2 4-4" stroke="#c4f82a" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      SecureShare
+    </a>
+    <nav id="tabs" class="pillnav">
+      <button data-tab="home" class="active">Beranda</button>
+      <button data-tab="keys">Kunci</button>
+      <button data-tab="send">Kirim</button>
+      <button data-tab="receive">Terima</button>
+      <button data-tab="attacks">Serangan</button>
+      <button data-tab="toy">Kurva</button>
+    </nav>
+    <button class="cta" data-go="send">Mulai Kirim</button>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- Beranda -->
+  <section id="tab-home" class="tab active">
+    <div class="hero">
+      <div class="hero-left">
+        <span class="badge"><i></i>Lindungi file dari penyadapan &amp; pemalsuan</span>
+        <h1>Amankan Setiap<br><span class="lime">File</span> Digital Anda</h1>
+        <p class="lead">SecureShare mengenkripsi dan menandatangani file dengan <b>Elliptic Curve Cryptography</b>.
+          Hanya penerima yang dapat membukanya, setiap perubahan terdeteksi, dan identitas pengirim terverifikasi.</p>
+        <div class="row">
+          <button class="cta" data-go="send">Kirim File Sekarang</button>
+          <button class="ghost" data-go="attacks">Lihat Simulasi Serangan</button>
+        </div>
+      </div>
+
+      <div class="hero-art" aria-hidden="true">
+        <svg viewBox="0 0 360 360" class="shield">
+          <defs>
+            <linearGradient id="sg" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#d8ff5c"/><stop offset=".55" stop-color="#6fcf1f"/><stop offset="1" stop-color="#1f5a0c"/>
+            </linearGradient>
+            <linearGradient id="sg2" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#26301f"/><stop offset="1" stop-color="#0c100a"/>
+            </linearGradient>
+            <linearGradient id="lk" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#b9c2b3"/><stop offset="1" stop-color="#5d6658"/>
+            </linearGradient>
+            <filter id="gl"><feGaussianBlur stdDeviation="14"/></filter>
+          </defs>
+          <ellipse cx="180" cy="318" rx="120" ry="18" fill="#c4f82a" opacity=".25" filter="url(#gl)"/>
+          <path d="M180 30l118 44v86c0 78-52 138-118 168C114 298 62 238 62 160V74z" fill="url(#sg)" filter="url(#gl)" opacity=".55"/>
+          <path d="M180 30l118 44v86c0 78-52 138-118 168C114 298 62 238 62 160V74z" fill="url(#sg)"/>
+          <path d="M180 56l94 35v70c0 63-41 111-94 136-53-25-94-73-94-136V91z" fill="url(#sg2)"/>
+          <path d="M146 168v-22a34 34 0 0 1 68 0v22" stroke="url(#lk)" stroke-width="14" fill="none" stroke-linecap="round"/>
+          <rect x="128" y="164" width="104" height="84" rx="16" fill="url(#lk)"/>
+          <circle cx="180" cy="200" r="11" fill="#20271c"/>
+          <rect x="175" y="204" width="10" height="24" rx="5" fill="#20271c"/>
+        </svg>
+        <a class="spin-badge" href="#toy" data-go="toy" title="Coba kalkulator kurva">
+          <svg viewBox="0 0 120 120">
+            <defs><path id="circ" d="M60 60m-44 0a44 44 0 1 1 88 0a44 44 0 1 1-88 0"/></defs>
+            <text><textPath href="#circ">ELLIPTIC CURVE  P-256  ECDH  ECDSA  </textPath></text>
+          </svg>
+          <span><svg viewBox="0 0 24 24" width="18" height="18"><path d="M12 2.5l7.5 2.8v5.6c0 4.8-3.2 8.6-7.5 10.6-4.3-2-7.5-5.8-7.5-10.6V5.3z" fill="currentColor"/></svg></span>
+        </a>
+      </div>
+
+      <div class="hero-right">
+        <div class="glass stat">
+          <div class="big">128-bit</div>
+          <div class="muted">tingkat keamanan, setara RSA-3072 dengan kunci 12× lebih kecil</div>
+          <button class="chip" data-go="keys">Pertukaran Kunci ECDH</button>
+          <button class="chip on" data-go="send">Tanda Tangan ECDSA</button>
+          <button class="chip" data-go="receive">Enkripsi AES-256-GCM</button>
+        </div>
+        <p class="muted small hero-note">Aritmetika kurva eliptik, ECDH, ECDSA (RFC 6979), dan HKDF diimplementasikan sendiri, lalu diverifikasi terhadap OpenSSL.</p>
+      </div>
+    </div>
+
+    <div class="about">
+      <div class="about-art glass">
+        <svg id="curve-art" viewBox="0 0 400 300"></svg>
+      </div>
+      <div>
+        <span class="badge"><i></i>Tentang SecureShare</span>
+        <p class="about-text">Keamanan SecureShare bertumpu pada <span class="lime">Elliptic Curve Discrete Logarithm Problem</span>:
+          menghitung <b>Q = dG</b> sangat mudah, tetapi mencari <b>d</b> dari Q membutuhkan sekitar 2<sup>128</sup> operasi.
+          <span class="fade">Setiap file dienkripsi dengan kunci sesi dari ECDH efemeral, lalu ditandatangani dengan ECDSA,
+          sehingga penyadap tidak bisa membaca isinya dan penyerang tidak bisa memalsukannya.</span></p>
+        <button class="cta" data-go="toy">Pelajari Operasi Kurva</button>
+      </div>
+    </div>
+
+    <div class="section-head center">
+      <span class="badge"><i></i>Cara Kerja</span>
+      <h2 class="title">Tiga Langkah Transfer Aman</h2>
+    </div>
+    <div class="cards3">
+      <article class="feature" data-go="keys">
+        <div class="ficon"><svg viewBox="0 0 48 48"><circle cx="17" cy="24" r="9" fill="none" stroke="currentColor" stroke-width="3.5"/><path d="M26 24h17m-6 0v7m-6-7v5" stroke="currentColor" stroke-width="3.5" fill="none" stroke-linecap="round"/></svg></div>
+        <div class="meta"><span class="tag">Langkah 1</span><span class="muted small">Q = dG</span></div>
+        <h3>Bangkitkan Pasangan Kunci</h3>
+        <p class="muted">Kunci privat d acak, kunci publik Q = dG, plus fingerprint untuk verifikasi.</p>
+        <span class="more">Buka tab Kunci</span>
+      </article>
+      <article class="feature" data-go="send">
+        <div class="ficon"><svg viewBox="0 0 48 48"><rect x="8" y="20" width="32" height="22" rx="5" fill="none" stroke="currentColor" stroke-width="3.5"/><path d="M15 20v-5a9 9 0 0 1 18 0v5" fill="none" stroke="currentColor" stroke-width="3.5"/></svg></div>
+        <div class="meta"><span class="tag">Langkah 2</span><span class="muted small">ECDH + AES + ECDSA</span></div>
+        <h3>Enkripsi &amp; Tandatangani</h3>
+        <p class="muted">Kunci efemeral E = eG, kunci sesi dari HKDF, file dienkripsi AES-GCM lalu ditandatangani.</p>
+        <span class="more">Buka tab Kirim</span>
+      </article>
+      <article class="feature" data-go="receive">
+        <div class="ficon"><svg viewBox="0 0 48 48"><path d="M24 6l15 6v10c0 10-6.5 17-15 20-8.5-3-15-10-15-20V12z" fill="none" stroke="currentColor" stroke-width="3.5"/><path d="M17 24l5 5 9-9" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/></svg></div>
+        <div class="meta"><span class="tag">Langkah 3</span><span class="muted small">verifikasi, lalu dekripsi</span></div>
+        <h3>Verifikasi &amp; Buka</h3>
+        <p class="muted">Penerima memeriksa tanda tangan dan validitas titik, lalu mendekripsi. Paket palsu langsung ditolak.</p>
+        <span class="more">Buka tab Terima</span>
+      </article>
+    </div>
+
+    <div class="cta-band glass">
+      <div>
+        <h2>Ambil Langkah Pertama Menuju Keamanan</h2>
+        <p class="muted">Coba kirim file pertama Anda, lalu lihat sendiri bagaimana serangan ditolak.</p>
+      </div>
+      <button class="cta" data-go="send">Kirim File Sekarang</button>
+    </div>
+  </section>
+
+  <!-- Kunci -->
+  <section id="tab-keys" class="tab">
+    <div class="section-head">
+      <span class="badge"><i></i>Manajemen Kunci</span>
+      <h2 class="title">Pasangan Kunci <span class="lime">ECC</span></h2>
+    </div>
+    <div class="grid2">
+      <div class="card">
+        <h3>Buat pasangan kunci</h3>
+        <p class="muted">Kunci privat <b>d</b> dipilih acak di [1, n−1], lalu kunci publik dihitung dengan <b>Q = dG</b> (perkalian skalar Montgomery ladder).</p>
+        <form id="form-user" class="row">
+          <input id="new-name" placeholder="nama pengguna, mis. charlie" required pattern="[A-Za-z0-9_\-]{1,32}" title="huruf, angka, _ atau -">
+          <button class="primary">Bangkitkan</button>
+        </form>
+        <div id="new-user-out"></div>
+      </div>
+      <div class="card">
+        <h3>Parameter kurva P-256</h3>
+        <p class="muted">y² = x³ + ax + b (mod p)</p>
+        <dl id="curve" class="kv mono small"></dl>
+      </div>
+    </div>
+    <div class="card">
+      <h3>Daftar pengguna</h3>
+      <p class="muted">Kunci publik boleh dibagikan. Sebelum mempercayai sebuah kunci, cocokkan <b>fingerprint</b>-nya lewat jalur lain (tatap muka/telepon) untuk mencegah man-in-the-middle.</p>
+      <div class="table-wrap">
+        <table class="tbl">
+          <thead><tr><th>Nama</th><th>Fingerprint (SHA-256)</th><th>Kunci publik Q (x)</th><th></th></tr></thead>
+          <tbody id="users"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- Kirim -->
+  <section id="tab-send" class="tab">
+    <div class="section-head">
+      <span class="badge"><i></i>ECDH, AES-256-GCM, dan ECDSA</span>
+      <h2 class="title">Kirim File <span class="lime">Terenkripsi</span></h2>
+    </div>
+    <div class="grid2">
+      <div class="card">
+        <h3>Detail pengiriman</h3>
+        <form id="form-send">
+          <div class="row">
+            <label>Pengirim<select name="sender" class="user-select"></select></label>
+            <label>Penerima<select name="recipient" class="user-select" data-default="1"></select></label>
+          </div>
+          <label>File
+            <input type="file" name="file" id="send-file">
+          </label>
+          <p class="muted center small">atau tulis pesan</p>
+          <textarea name="text" rows="4" placeholder="Kontrak kerja sama PT Maju Jaya, nilai Rp 2.500.000.000 (RAHASIA)"></textarea>
+          <button class="primary wide">Enkripsi &amp; Tandatangani</button>
+        </form>
+      </div>
+      <div class="card">
+        <h3>Langkah kriptografi</h3>
+        <div id="send-steps" class="steps"><p class="muted">Hasil setiap langkah akan muncul di sini.</p></div>
+      </div>
+    </div>
+    <div id="send-result" class="card hidden">
+      <div class="row between">
+        <h3>Paket SecureShare (yang terlihat oleh penyadap)</h3>
+        <div class="row">
+          <button id="btn-dl-pkg" class="primary">Unduh paket .ss</button>
+          <button id="btn-to-receive" class="ghost">Lanjut ke Terima</button>
+        </div>
+      </div>
+      <pre id="pkg-json" class="code"></pre>
+    </div>
+  </section>
+
+  <!-- Terima -->
+  <section id="tab-receive" class="tab">
+    <div class="section-head">
+      <span class="badge"><i></i>Verifikasi sebelum dekripsi</span>
+      <h2 class="title">Terima &amp; <span class="lime">Verifikasi</span> Paket</h2>
+    </div>
+    <div class="grid2">
+      <div class="card">
+        <h3>Paket masuk</h3>
+        <form id="form-recv">
+          <div class="row">
+            <label>Penerima (kunci privat)<select name="recipient" class="user-select" data-default="1"></select></label>
+            <label>Pengirim yang dipercaya<select name="sender" class="user-select"></select></label>
+          </div>
+          <label>File paket (.ss)<input type="file" name="package" id="recv-file" accept=".ss,.json"></label>
+          <details id="pkg-edit-box">
+            <summary>Edit isi paket secara manual (coba jadi penyerang)</summary>
+            <p class="muted small">Ubah satu karakter di ciphertext, nama file, atau tanda tangan, lalu klik verifikasi.</p>
+            <textarea id="pkg-text" name="package_text" rows="10" class="mono small" placeholder="Isi paket JSON (otomatis terisi setelah mengirim)"></textarea>
+          </details>
+          <label class="inline"><input type="checkbox" id="use-maxage"> Tolak paket lebih tua dari
+            <input type="number" id="maxage" value="3600" min="1" class="num"> detik</label>
+          <button class="primary wide">Verifikasi &amp; Dekripsi</button>
+        </form>
+      </div>
+      <div class="card">
+        <h3>Pemeriksaan keamanan</h3>
+        <ul id="recv-steps" class="checklist"><li class="muted">Belum ada paket yang diperiksa.</li></ul>
+        <div id="recv-result"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Serangan -->
+  <section id="tab-attacks" class="tab">
+    <div class="section-head">
+      <span class="badge"><i></i>Analisis Keamanan</span>
+      <h2 class="title">Simulasi <span class="lime">Serangan</span></h2>
+      <p class="muted">Setiap simulasi memakai pasangan kunci baru (Alice, Bob, Mallory/Eve) dan modul kriptografi yang sama dengan aplikasi.</p>
+    </div>
+    <div class="attack-grid">
+      <button class="attack" data-attack="eavesdrop"><b>Penyadapan</b><span>Eve mencoba membaca paket yang dicegat</span></button>
+      <button class="attack" data-attack="tamper"><b>Ubah 1 bit</b><span>Mallory memodifikasi ciphertext</span></button>
+      <button class="attack" data-attack="header"><b>Ubah header</b><span>Nama file diganti menjadi .exe</span></button>
+      <button class="attack" data-attack="impersonate"><b>Menyamar</b><span>Mallory mengaku sebagai Alice</span></button>
+      <button class="attack" data-attack="mitm"><b>Man-in-the-Middle</b><span>ECDH tanpa vs dengan ECDSA</span></button>
+      <button class="attack" data-attack="nonce_reuse"><b>Nonce reuse ECDSA</b><span>Membongkar kunci privat dari 2 tanda tangan</span></button>
+      <button class="attack" data-attack="invalid_point"><b>Invalid-curve</b><span>Kunci efemeral bukan titik di kurva</span></button>
+      <button class="attack" data-attack="replay"><b>Replay</b><span>Mengirim ulang paket lama</span></button>
+    </div>
+    <div id="attack-out" class="card hidden"></div>
+  </section>
+
+  <!-- Toy Curve -->
+  <section id="tab-toy" class="tab">
+    <div class="section-head">
+      <span class="badge"><i></i>Materi kuliah</span>
+      <h2 class="title">Kalkulator <span class="lime">Kurva Eliptik</span></h2>
+    </div>
+    <div class="grid2">
+      <div class="card">
+        <h3>y² = x³ + x + 6 (mod 11)</h3>
+        <p class="muted">Klik titik untuk memilih <b class="cP">P</b>, klik titik lain untuk <b class="cQ">Q</b>. Hasil ditandai <b class="cR">R</b>.</p>
+        <svg id="toy-svg" viewBox="0 0 430 390"></svg>
+        <p class="muted small" id="toy-info"></p>
+      </div>
+      <div class="card">
+        <h3>Operasi titik</h3>
+        <p>P = <b id="toy-P" class="cP">–</b> &nbsp; Q = <b id="toy-Q" class="cQ">–</b></p>
+        <div class="row">
+          <button id="toy-add" class="primary">P + Q</button>
+          <button id="toy-dbl" class="primary">2P</button>
+          <input type="number" id="toy-k" value="5" min="1" max="1000" class="num">
+          <button id="toy-mul" class="primary">kP</button>
+          <button id="toy-reset" class="ghost">Reset</button>
+        </div>
+        <div id="toy-out" class="steps"></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="wrap fgrid">
+    <div>
+      <a class="brand" href="#home" data-go="home"><span class="logo"><svg viewBox="0 0 24 24"><path d="M12 2.5l7.5 2.8v5.6c0 4.8-3.2 8.6-7.5 10.6-4.3-2-7.5-5.8-7.5-10.6V5.3z" fill="currentColor"/></svg></span>SecureShare</a>
+      <p class="muted small">Final Project Kriptografi 2026. Transfer file aman berbasis Elliptic Curve Cryptography pada kurva NIST P-256.</p>
+    </div>
+    <div>
+      <h4>Navigasi</h4>
+      <a data-go="keys">Kunci</a><a data-go="send">Kirim File</a><a data-go="receive">Terima File</a><a data-go="attacks">Simulasi Serangan</a><a data-go="toy">Kalkulator Kurva</a>
+    </div>
+    <div>
+      <h4>Teknologi</h4>
+      <span>NIST P-256 (secp256r1)</span><span>ECDH + HKDF-SHA256</span><span>ECDSA + RFC 6979</span><span>AES-256-GCM</span>
+    </div>
+    <div>
+      <h4>Kelompok 1</h4>
+      <span>Muhammad Fatihul Qolbi Ash Shiddiqi<br><small>5027241023</small></span>
+      <span>Zein Muhammad Hasan<br><small>5027241035</small></span>
+      <span>Raya Ahmad Syarif<br><small>5027241041</small></span>
+    </div>
+  </div>
+  <div class="wrap fbottom muted small">© 2026 SecureShare, Kelompok 1, Final Project Kriptografi</div>
+</footer>
+
+<div id="toast"></div>
+<script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>

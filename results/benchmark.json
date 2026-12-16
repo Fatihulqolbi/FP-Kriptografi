@@ -1,0 +1,74 @@
+{
+  "operations_ms": {
+    "ECC P-256 (implementasi sendiri)": {
+      "keygen": 8.91704999958165,
+      "ecdh": 9.125950000452576,
+      "sign": 9.068150000530295,
+      "verify": 18.23915000204579
+    },
+    "ECC P-256 (library OpenSSL)": {
+      "keygen": 0.016199999663513154,
+      "ecdh": 0.05820000296807848,
+      "sign": 0.02609999864944257,
+      "verify": 0.07560000085504726
+    },
+    "RSA-3072 (library OpenSSL)": {
+      "keygen": 189.31870000233175,
+      "ecdh": 1.8590999989100965,
+      "sign": 1.9114500009891344,
+      "verify": 0.06460000076913275
+    }
+  },
+  "sizes": {
+    "ECC P-256": {
+      "public_key_bytes": 65,
+      "public_key_compressed_bytes": 33,
+      "private_key_bytes": 32,
+      "signature_bytes": 64
+    },
+    "RSA-3072": {
+      "public_key_bytes": 422,
+      "private_key_bytes": 1793,
+      "signature_bytes": 384
+    }
+  },
+  "files": [
+    {
+      "label": "1 KB",
+      "size": 1024,
+      "encrypt_ms": 36.339400001452304,
+      "decrypt_ms": 33.65800000028685,
+      "package_bytes": 2266,
+      "overhead_pct": 121.2890625
+    },
+    {
+      "label": "100 KB",
+      "size": 102400,
+      "encrypt_ms": 35.98480000073323,
+      "decrypt_ms": 34.56259999802569,
+      "package_bytes": 137434,
+      "overhead_pct": 34.212890625
+    },
+    {
+      "label": "1 MB",
+      "size": 1048576,
+      "encrypt_ms": 41.442100002313964,
+      "decrypt_ms": 37.820300000021234,
+      "package_bytes": 1399002,
+      "overhead_pct": 33.419227600097656
+    },
+    {
+      "label": "10 MB",
+      "size": 10485760,
+      "encrypt_ms": 97.45090000069467,
+      "decrypt_ms": 73.9633999983198,
+      "package_bytes": 13981914,
+      "overhead_pct": 33.341922760009766
+    }
+  ],
+  "environment": {
+    "python": "3.13.0",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "processor": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel"
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "unauthenticated_ecdh_broken": true,
+  "mallory_cannot_read": true,
+  "substitution_rejected": true,
+  "splice_rejected": true,
+  "fingerprint_differs": true
+}

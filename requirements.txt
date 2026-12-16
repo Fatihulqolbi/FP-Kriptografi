@@ -1,0 +1,3 @@
+cryptography>=42.0
+flask>=3.0         # antarmuka website
+matplotlib>=3.7    # opsional, hanya untuk grafik benchmark
